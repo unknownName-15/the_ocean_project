@@ -27,33 +27,35 @@ const services = [
 
 const Service = () => {
   return (
-    <section id="service" style={{ padding: '120px 8%', backgroundColor: '#fff' }}>
-      <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-        <h2 style={{ fontSize: '2.5rem', color: COLORS.deepNavy, marginBottom: '20px' }}>Core Services</h2>
-        <div style={{ width: '60px', height: '4px', backgroundColor: COLORS.accentGold, margin: '0 auto 30px' }}></div>
-        <p style={{ color: '#666', fontSize: '1.1rem' }}>차별화된 전문성으로 귀사의 성공적인 글로벌 비즈니스를 지원합니다.</p>
+    <section id="service" style={{ padding: '80px 8%', backgroundColor: '#fff' }}>
+      <div style={{ textAlign: 'center', marginBottom: '60px' }}>
+        <h2 style={{ fontSize: '2.2rem', color: COLORS.deepNavy, marginBottom: '20px' }}>Core Services</h2>
+        <div style={{ width: '50px', height: '4px', backgroundColor: COLORS.accentGold, margin: '0 auto' }}></div>
       </div>
 
-      <div style={{ display: 'flex', gap: '30px', flexWrap: 'wrap' }}>
+      {/* flex-wrap을 사용해 모바일에서 자동으로 줄바꿈됩니다 */}
+      <div style={{ 
+        display: 'flex', 
+        gap: '30px', 
+        flexWrap: 'wrap', 
+        justifyContent: 'center' 
+      }}>
         {services.map((s, i) => (
           <div key={i} style={{ 
-            flex: 1, minWidth: '300px', backgroundColor: '#fff', 
-            borderRadius: '15px', overflow: 'hidden',
+            flex: '1 1 300px', // 최소 300px 너비를 유지하며 공간을 채움
+            maxWidth: '400px',
+            backgroundColor: '#fff', 
+            borderRadius: '15px', 
+            overflow: 'hidden',
             boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
-            transition: 'transform 0.3s ease'
-          }}
-          onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-10px)'}
-          onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
-          >
-            <div style={{ height: '240px', overflow: 'hidden' }}>
+          }}>
+            <div style={{ height: '200px', overflow: 'hidden' }}>
               <img src={s.image} alt={s.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
-            <div style={{ padding: '40px' }}>
-              <h4 style={{ fontSize: '1.4rem', color: COLORS.deepNavy, marginBottom: '20px' }}>{s.title}</h4>
-              <p style={{ color: '#666', fontSize: '0.95rem', lineHeight: '1.7', marginBottom: '25px' }}>{s.desc}</p>
-              <span style={{ color: COLORS.accentGold, fontWeight: 'bold', fontSize: '0.9rem', cursor: 'pointer' }}>
-                자세히 보기 +
-              </span>
+            <div style={{ padding: '30px' }}>
+              <h4 style={{ fontSize: '1.2rem', color: COLORS.deepNavy, marginBottom: '15px' }}>{s.title}</h4>
+              <p style={{ color: '#666', fontSize: '0.9rem', lineHeight: '1.6', marginBottom: '20px' }}>{s.desc}</p>
+              <span style={{ color: COLORS.accentGold, fontWeight: 'bold', fontSize: '0.85rem' }}>자세히 보기 +</span>
             </div>
           </div>
         ))}
