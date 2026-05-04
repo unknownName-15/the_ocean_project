@@ -1,16 +1,79 @@
-# React + Vite
+# 🌊 The Ocean — Global Logics
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> 해운·무역 회사 브랜드 랜딩 페이지
 
-Currently, two official plugins are available:
+글로벌 해운·무역 기업 **Global Logics**의 브랜드 아이덴티티를 담은 반응형 원페이지 랜딩 사이트입니다.  
+신뢰감 있는 기업 이미지 표현과 사용자 경험에 집중하여 구성했습니다.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔗 **[라이브 데모 보기](https://ocean-project-tawny.vercel.app)**
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📁 프로젝트 구조
 
-## Expanding the ESLint configuration
+```
+the_ocean_project/
+├── public/
+├── src/
+│   ├── App.jsx              # 메인 레이아웃 및 섹션 조립
+│   ├── CountUp.jsx          # 숫자 카운터 애니메이션 컴포넌트
+│   └── components/
+│       ├── Service.jsx      # 서비스 소개 카드 섹션
+│       ├── AboutUs.jsx      # 미션 및 회사 소개 섹션
+│       ├── Network.jsx      # 글로벌 거점 네트워크 섹션
+│       ├── Testimonials.jsx # 고객 후기 섹션
+│       ├── ContactForm.jsx  # 사업 문의 폼 섹션
+│       └── ScrollToTop.jsx  # 상단 이동 플로팅 버튼
+├── index.html
+├── vite.config.js
+└── package.json
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🛠️ 기술 스택
+
+| 구분 | 기술 |
+|------|------|
+| Frontend | React, Vite |
+| 아이콘 | Remix Icon (CDN) |
+| 배포 | Vercel |
+
+---
+
+## 🚀 로컬 실행
+
+```bash
+git clone https://github.com/unknownName-15/the_ocean_project.git
+cd the_ocean_project
+
+npm install
+npm run dev
+# → http://localhost:5173
+```
+
+---
+
+## 📌 주요 구현 내용
+
+- **원페이지 스크롤 내비게이션**: `scrollIntoView`로 섹션 간 부드러운 이동 구현
+- **파트너 로고 무한 슬라이더**: CSS `@keyframes` 애니메이션으로 좌우 무한 슬라이드 구현
+- **CountUp 숫자 카운터**: `requestAnimationFrame`으로 숫자가 올라가는 애니메이션 직접 구현
+- **사업 문의 폼**: 이름·이메일·연락처·내용 입력 및 제출 처리
+- **ScrollToTop 버튼**: 스크롤 300px 이상 시 노출, 클릭 시 최상단 이동
+- **반응형 레이아웃**: 768px 기준 미디어 쿼리로 모바일 대응
+
+---
+
+## 🌐 페이지 구성
+
+| 섹션 | 내용 |
+|------|------|
+| Hero | 메인 카피, CTA 버튼, 창고 이미지 |
+| Partners | MAERSK·SAMSUNG·HYUNDAI·HMM·FEDEX 로고 슬라이더 |
+| Core Services | 수입 대행·글로벌 물류·통관 검수 3종 카드 |
+| About Us | Global Network·Experts in Trade 이미지+텍스트 |
+| Network | 서울·상하이·싱가포르·로테르담·LA 5개 거점 |
+| Stats | 누적 거래액·글로벌 파트너·물류 센터 숫자 카운터 |
+| Testimonials | 고객사 3곳 후기 |
+| Contact | 사업 문의 폼 |
